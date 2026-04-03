@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gourmet App - Premium Ordering</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        pizza: { light: '#2C1B10', DEFAULT: '#ff4d00', dark: '#cc3d00' },
+                        icecream: { light: '#2E1927', DEFAULT: '#ec4899', dark: '#be185d' },
+                        ramen: { light: '#111827', DEFAULT: '#fbbf24', dark: '#030712' },
+                        brandBase: '#0F1115', 
+                        surface: '#1A1D24', 
+                        surfaceLight: '#262A33' 
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.5)',
+                        'floating': '0 20px 50px -12px rgba(0,0,0,0.7)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-brandBase text-gray-200 font-sans antialiased overflow-x-hidden min-h-screen transition-colors duration-700 ease-in-out selection:bg-pizza selection:text-white">
+
+    <!-- Navbar / Header -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-brandBase/80 backdrop-blur-xl border-b border-white/5 transition-all duration-700 ease-spring" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex justify-between items-center relative reveal-header">
+            
+            <!-- Left Side: Back Button & Quick Nav -->
+            <div class="flex items-center gap-1 sm:gap-3 flex-1">
+                <button id="btn-back" class="hidden flex items-center text-gray-400 hover:text-white transition-all duration-300 ease-out font-medium z-10 p-2 sm:px-3 sm:py-2 rounded-full hover:bg-white/5 active:scale-90 opacity-0 transform -translate-x-4 shrink-0 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 sm:mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    <span class="hidden sm:inline">Inicio</span>
+                </button>
+                
+                <!-- Quick navigation pills (hidden on landing) -->
+                <div id="quick-nav" class="hidden flex gap-0.5 sm:gap-2 opacity-0 transform translate-x-4 transition-all duration-500 ease-out origin-left scale-90 sm:scale-100">
+                    <button class="quick-nav-btn w-9 h-9 sm:w-10 sm:h-10 text-lg rounded-full flex items-center justify-center bg-transparent border border-transparent hover:bg-white/10 active:scale-90 transition-all focus:outline-none" data-category="pizzas" title="Pizzas">🍕</button>
+                    <button class="quick-nav-btn w-9 h-9 sm:w-10 sm:h-10 text-lg rounded-full flex items-center justify-center bg-transparent border border-transparent hover:bg-white/10 active:scale-90 transition-all focus:outline-none" data-category="icecreams" title="Helados">🍦</button>
+                    <button class="quick-nav-btn w-9 h-9 sm:w-10 sm:h-10 text-lg rounded-full flex items-center justify-center bg-transparent border border-transparent hover:bg-white/10 active:scale-90 transition-all focus:outline-none" data-category="ramen" title="Ramen">🍜</button>
+                </div>
+            </div>
+
+            <!-- Main Logo / Title -->
+            <div class="flex-none text-xl sm:text-2xl font-extrabold font-heading tracking-tight cursor-pointer btn-interactive absolute left-1/2 -translate-x-1/2 hidden sm:block" id="btn-logo">
+                <span class="text-white" id="logo-text1">Gourmet</span><span class="text-pizza transition-colors duration-500" id="logo-text2">Menu</span>
+            </div>
+
+            <!-- Cart Toggle -->
+            <div class="flex-1 flex justify-end">
+                <button id="btn-cart-toggle" class="p-2 text-gray-300 transition-all rounded-full outline-none hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-pizza/30 active:scale-90 duration-300 relative group overflow-hidden btn-interactive hover-lift">
+                    <div class="ripple-container"></div>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 sm:h-7 sm:w-7 relative z-10 pointer-events-none group-hover:text-pizza transition-colors duration-300" id="cart-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span id="cart-badge" class="absolute top-1 right-1 sm:right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] sm:text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-pizza rounded-full scale-0 transition-transform duration-500 ease-spring origin-center z-10 shadow-md">0</span>
+                </button>
+            </div>
+            
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="w-full pt-16 sm:pt-20 min-h-[100vh] pb-24 transition-colors duration-500" id="main-container">
+        
+        <!-- View: Landing (Categories) -->
+        <section id="view-landing" class="section-view active-view max-w-7xl mx-auto px-4 py-8 h-full flex flex-col justify-center">
+            
+            <div class="text-center mb-10 sm:mb-14 reveal-item">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-pizza/10 border border-pizza/20 text-pizza font-semibold text-sm mb-4 tracking-wide shadow-sm transform transition-transform hover:scale-105 cursor-default">Menú Nocturno / Dark Mode</span>
+                <h1 class="text-4xl md:text-5xl lg:text-7xl font-heading font-black text-white tracking-tight leading-tight mb-4">¿Qué se te <br class="sm:hidden"/> <span class="bg-clip-text text-transparent bg-gradient-to-r from-pizza to-orange-400 drop-shadow-[0_0_15px_rgba(255,100,0,0.5)]">antoja</span> hoy?</h1>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 min-h-[400px]" id="landing-cards-container">
+                
+                <div class="category-card reveal-item relative rounded-3xl overflow-hidden cursor-pointer shadow-soft hover:shadow-floating transition-all duration-500 ease-spring group transform hover:-translate-y-3 border border-white/5" data-category="pizzas" style="--reveal-delay: 0.1s">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1000&auto=format&fit=crop" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-700 ease-out"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-10 transform transition-transform duration-700 ease-spring group-hover:-translate-y-3">
+                        <span class="text-5xl mb-4 block origin-bottom group-hover:scale-110 group-hover:rotate-12 transition-all duration-500 ease-spring drop-shadow-2xl">🍕</span>
+                        <h2 class="text-3xl font-heading font-bold text-white mb-2 tracking-wide glow-text">Pizzas</h2>
+                        <p class="text-gray-300 font-medium text-sm translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-spring">3 estilos de masa exclusivos.</p>
+                    </div>
+                </div>
+
+                <div class="category-card reveal-item relative rounded-3xl overflow-hidden cursor-pointer shadow-soft hover:shadow-floating transition-all duration-500 ease-spring group transform hover:-translate-y-3 border border-white/5" data-category="icecreams" style="--reveal-delay: 0.2s">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c8e9e1cb?q=80&w=1000&auto=format&fit=crop" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-700 ease-out"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-10 transform transition-transform duration-700 ease-spring group-hover:-translate-y-3">
+                        <span class="text-5xl mb-4 block transform animate-spring-hover origin-bottom drop-shadow-2xl">🍦</span>
+                        <h2 class="text-3xl font-heading font-bold text-white mb-2 tracking-wide glow-text">Helados</h2>
+                        <p class="text-gray-300 font-medium text-sm translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-spring">Gelato cremoso artesanal.</p>
+                    </div>
+                </div>
+
+                <div class="category-card reveal-item relative rounded-3xl overflow-hidden cursor-pointer shadow-soft hover:shadow-floating transition-all duration-500 ease-spring group transform hover:-translate-y-3 border border-white/5" data-category="ramen" style="--reveal-delay: 0.3s">
+                    <img src="https://images.unsplash.com/photo-1557872943-16a5ac26437e?q=80&w=1000&auto=format&fit=crop" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors duration-700 ease-out"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-10 transform transition-transform duration-700 ease-spring group-hover:-translate-y-3">
+                        <div class="relative inline-block mb-4">
+                            <div class="steam steam-1"></div>
+                            <div class="steam steam-2"></div>
+                            <div class="steam steam-3"></div>
+                            <span class="text-5xl block relative z-10 transition-all duration-500 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(251,191,36,0.8)]">🍜</span>
+                        </div>
+                        <h2 class="text-3xl font-heading font-bold text-white mb-2 tracking-wide glow-text">Ramen</h2>
+                        <p class="text-gray-300 font-medium text-sm translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-spring">Caldos de 24 horas.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- View: Dynamic Menu -->
+        <section id="view-menu" class="section-view hidden max-w-7xl mx-auto px-4 py-4 sm:py-8">
+            <div id="category-header" class="mb-8 mt-2 flex flex-col items-center sm:items-start text-center sm:text-left transition-all duration-500 relative reveal-item" style="--reveal-delay: 0.1s">
+                <div class="flex items-center justify-center sm:justify-start gap-4 mb-2">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl shadow-md border border-white/10 bg-surfaceLight transform transition-transform duration-700 hover:scale-105" id="category-icon-wrapper">
+                        <span id="category-icon"></span>
+                    </div>
+                    <div>
+                        <h1 id="category-title" class="text-3xl sm:text-4xl md:text-5xl font-heading font-black tracking-tight text-white">TÍTULO</h1>
+                        <p id="category-desc" class="text-sm sm:text-base font-medium text-gray-400 max-w-lg mt-1">Descripción</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div id="subcategories-container" class="mb-8 flex overflow-x-auto gap-3 pb-2 snap-x hide-scrollbar reveal-item" style="--reveal-delay: 0.2s"></div>
+
+            <!-- Skeletons -->
+            <div id="skeleton-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8 hidden mb-10"></div>
+            
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8"></div>
+        </section>
+
+    </main>
+
+    <!-- Product Details Modal (Spring Bottom-sheet) -->
+    <div id="product-modal" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 ease-out">
+        
+        <div class="absolute inset-0 w-full h-full" id="modal-overlay-bg"></div>
+        
+        <div class="bg-surface border border-white/5 w-full sm:w-11/12 max-w-lg sm:rounded-[2.5rem] rounded-t-[2.5rem] shadow-[0_-20px_50px_rgba(0,0,0,0.8)] overflow-hidden transform translate-y-full sm:scale-90 sm:translate-y-[20px] transition-all duration-700 ease-spring relative z-10 flex flex-col max-h-[90vh]" id="modal-content">
+            
+            <div class="w-full flex justify-center pt-3 pb-1 sm:hidden absolute top-0 z-20">
+                <div class="w-12 h-1.5 bg-white/20 rounded-full"></div>
+            </div>
+
+            <button id="btn-close-modal" class="absolute top-4 right-4 z-20 bg-black/40 backdrop-blur-xl border border-white/10 text-white p-2.5 rounded-full hover:bg-black/60 active:scale-90 transition-all duration-300 shadow-sm focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 font-bold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            
+            <div class="relative w-full h-64 sm:h-80 flex-shrink-0 overflow-hidden group">
+                <img id="modal-img" src="" alt="Product" class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent hidden sm:block"></div>
+                <div id="modal-img-overlay" class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent sm:hidden"></div>
+            </div>
+            
+            <div class="p-6 md:p-8 bg-surface relative sm:-mt-8 rounded-t-[2.5rem] flex flex-col flex-grow overflow-y-auto">
+                <div class="flex justify-between items-start mb-2 gap-4">
+                    <h2 id="modal-title" class="text-2xl sm:text-3xl font-bold font-heading text-white leading-tight">Nombre</h2>
+                    <span id="modal-price" class="text-xl sm:text-2xl font-bold font-heading text-pizza whitespace-nowrap mt-1">$0.00</span>
+                </div>
+                
+                <div id="modal-tag-container" class="mb-5">
+                    <span id="modal-tag" class="px-3 py-1.5 bg-surfaceLight border border-white/5 text-gray-300 text-xs font-bold uppercase tracking-wider rounded-lg shadow-inner">Categoría</span>
+                </div>
+                
+                <p id="modal-desc" class="text-gray-400 mb-8 leading-relaxed font-medium text-sm sm:text-base flex-grow">Descripción...</p>
+                
+                <button id="btn-add-to-cart" class="group relative overflow-hidden w-full py-4 px-6 rounded-2xl text-white font-bold text-lg shadow-[0_10px_20px_rgba(255,77,0,0.2)] hover:shadow-[0_15px_30px_rgba(255,77,0,0.4)] active:scale-[0.96] transition-all duration-300 outline-none flex justify-center items-center gap-2 mt-auto bg-pizza hover:bg-pizza-dark">
+                    <div class="ripple-container"></div>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 relative z-10 transition-transform duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span class="relative z-10 tracking-wide">Añadir al pedido</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Slide-in Panel -->
+    <div id="cart-overlay-bg" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-500 ease-out"></div>
+    
+    <div id="cart-sidebar" class="fixed top-0 right-0 z-50 h-[100dvh] w-full sm:w-[400px] md:w-[450px] bg-brandBase shadow-[-20px_0_50px_rgba(0,0,0,0.8)] transform translate-x-full transition-transform duration-700 ease-spring flex flex-col border-l border-white/5">
+        
+        <div class="px-6 py-5 border-b border-white/10 flex justify-between items-center bg-surface/90 backdrop-blur-md z-10">
+            <h2 class="text-2xl font-bold font-heading text-white flex items-center gap-2 tracking-tight">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pizza" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                Tu Pedido
+            </h2>
+            <button id="btn-close-cart" class="text-gray-400 hover:text-white bg-surfaceLight p-2.5 rounded-full hover:bg-surfaceLight/80 transition-colors active:scale-90 outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 font-bold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        
+        <div id="cart-items" class="flex-1 overflow-y-auto px-4 py-4 sm:px-6 flex flex-col gap-4 relative">
+            <div id="cart-empty-state" class="absolute inset-0 flex flex-col items-center justify-center text-center text-gray-500 p-8 reveal-item">
+                <div class="w-24 h-24 bg-surfaceLight rounded-full flex items-center justify-center mb-6 shadow-inner transform transition-transform duration-500 ease-spring hover:scale-110 border border-white/5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                </div>
+                <p class="font-bold font-heading text-xl text-gray-300 mb-2">Aún no hay comida</p>
+                <p class="text-sm max-w-[200px] leading-relaxed">Agrega productos de nuestro menú.</p>
+                <button id="btn-start-order" class="mt-8 text-pizza font-bold hover:text-pizza-dark transition-colors px-6 py-2.5 bg-pizza/10 hover:bg-pizza/20 rounded-xl border border-pizza/20 active:scale-95 outline-none">Explorar menú</button>
+            </div>
+        </div>
+
+        <div class="p-6 bg-surface border-t border-white/5 shadow-[0_-10px_30px_rgba(0,0,0,0.5)] z-10 flex flex-col gap-4">
+            <div class="flex justify-between items-center text-gray-500 text-sm font-medium">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">$0.00</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-white font-bold text-lg">Total a pagar</span>
+                <span id="cart-total" class="text-3xl font-bold font-heading text-pizza tracking-tight">$0.00</span>
+            </div>
+            <button id="btn-checkout" class="group relative overflow-hidden w-full py-4 rounded-2xl text-white font-bold text-lg shadow-[0_10px_20px_rgba(0,0,0,0.5)] hover:shadow-[0_15px_30px_rgba(0,0,0,0.7)] active:scale-[0.96] transition-all duration-300 bg-white hover:bg-gray-200 text-gray-900 disabled:opacity-30 disabled:cursor-not-allowed disabled:shadow-none disabled:active:scale-100 disabled:hover:scale-100 mt-2 flex justify-center items-center gap-2 outline-none">
+                <div class="ripple-dark"></div>
+                <span class="relative z-10 text-gray-900">Confirmar Pedido</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 relative z-10 transition-transform duration-500 ease-spring group-hover:translate-x-2 text-gray-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio Effects -->
+    <audio id="audio-click" src="data:audio/mp3;base64,//NExAAAAANIAAAAAExBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

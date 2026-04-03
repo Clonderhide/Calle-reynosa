@@ -1,0 +1,189 @@
+/* styles.css - Advanced Animations & Intersections */
+
+/* Hide Scrollbars but keep functionality */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+
+/* 
+ * 1. Easing Functions & General Utility 
+ */
+.ease-spring { transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
+.ease-out-expo { transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important; }
+.ease-in-out-sine { transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1) !important; }
+
+/* Interactive Hover Lift for general items */
+.hover-lift {
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px -10px rgba(0,0,0,0.15);
+}
+.active-press:active {
+    transform: scale(0.95);
+}
+
+/* 
+ * 2. View Transitions (Fade + Slide) 
+ */
+.section-view {
+    display: none;
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+}
+.section-view.active-view {
+    display: block;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 
+ * 3. Intersection Observer Animation (Scroll Reveal / Stagger)
+ */
+.reveal-item {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+    /* By default the JS will add transition delay inline if staggered */
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* A special variant for the header to drop down */
+.reveal-header {
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.reveal-header.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 
+ * 4. Microinteractions: Ripple Effect 
+ */
+.ripple-container {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    overflow: hidden; pointer-events: none; border-radius: inherit; z-index: 1;
+}
+.ripple {
+    position: absolute; border-radius: 50%;
+    transform: scale(0);
+    background: rgba(255, 255, 255, 0.4);
+    animation: ripple-anim 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ripple-dark { background: rgba(0, 0, 0, 0.15); }
+@keyframes ripple-anim {
+    to { transform: scale(4); opacity: 0; }
+}
+
+/* 
+ * 5. Special Animations 
+ */
+.animate-spring-hover {
+    animation: springIdle 3s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+@keyframes springIdle {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-12px) scale(1.1) rotate(6deg); }
+}
+
+/* Improved Steam Effect */
+.steam {
+    position: absolute; width: 8px; height: 35px;
+    background: linear-gradient(to top, rgba(255,255,255,0), rgba(255,255,255,0.7), rgba(255,255,255,0));
+    border-radius: 50%; filter: blur(5px); opacity: 0; top: -10px;
+}
+.steam-1 { left: 10px; animation: advancedSteam 2.8s ease-in-out infinite; }
+.steam-2 { left: 25px; animation: advancedSteam 3.2s ease-in-out infinite 0.9s; width: 12px; }
+.steam-3 { left: 40px; animation: advancedSteam 2.5s ease-in-out infinite 1.5s; }
+
+@keyframes advancedSteam {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; filter: blur(4px); }
+    30% { opacity: 0.6; }
+    60% { transform: translateY(-30px) translateX(-8px) scale(1.6); opacity: 0.8; filter: blur(8px); }
+    100% { transform: translateY(-60px) translateX(12px) scale(2.2); opacity: 0; filter: blur(12px); }
+}
+
+/* Fly to Cart Animation with JS dynamic coordinates */
+.flying-product {
+    position: fixed; z-index: 9999;
+    border-radius: 50%; object-fit: cover;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    pointer-events: none;
+}
+
+@keyframes badgePop {
+    0% { transform: translate(25%, -25%) scale(1); }
+    40% { transform: translate(25%, -25%) scale(1.6); }
+    100% { transform: translate(25%, -25%) scale(1); }
+}
+.badge-pop {
+    animation: badgePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Skeletons */
+.skeleton {
+    background: #e2e8f0;
+    background-image: linear-gradient(90deg, #e2e8f0 0px, #cbd5e1 40px, #e2e8f0 80px);
+    background-size: 600px;
+    animation: shimmer 1.2s infinite linear;
+}
+.skeleton-dark {
+    background: #374151;
+    background-image: linear-gradient(90deg, #374151 0px, #4b5563 40px, #374151 80px);
+}
+@keyframes shimmer { 0% { background-position: -100px; } 100% { background-position: 500px; } }
+
+/* 
+ * 6. Theming Subsystem overrides 
+ */
+
+/* PIZZA */
+body.theme-pizzas { background-color: theme('colors.pizza.light'); }
+body.theme-pizzas #btn-add-to-cart { background-color: theme('colors.pizza.DEFAULT'); }
+body.theme-pizzas #btn-add-to-cart:hover { background-color: theme('colors.pizza.dark'); }
+body.theme-pizzas .text-pizza { color: theme('colors.pizza.DEFAULT'); }
+body.theme-pizzas .bg-pizza { background-color: theme('colors.pizza.DEFAULT'); color: white; border: none; }
+
+/* ICE CREAMS */
+body.theme-icecreams { background-color: theme('colors.icecream.light'); }
+body.theme-icecreams #btn-add-to-cart { background-color: theme('colors.icecream.DEFAULT'); }
+body.theme-icecreams #btn-add-to-cart:hover { background-color: theme('colors.icecream.dark'); }
+body.theme-icecreams .text-pizza { color: theme('colors.icecream.DEFAULT'); }
+body.theme-icecreams .bg-pizza { background-color: theme('colors.icecream.DEFAULT'); border: none; }
+
+/* RAMEN - Full Dark Mode */
+body.theme-ramen { background-color: theme('colors.ramen.dark'); color: white; }
+body.theme-ramen #main-header { background-color: rgba(3, 7, 18, 0.85); border-bottom-color: rgba(255,255,255,0.05); }
+body.theme-ramen #btn-back { color: #9ca3af; }
+body.theme-ramen #btn-back:hover { color: white; background-color: rgba(255,255,255,0.1); }
+body.theme-ramen #logo-text1 { color: white; }
+body.theme-ramen #logo-text2 { color: theme('colors.ramen.DEFAULT'); }
+body.theme-ramen #cart-icon-svg { color: white; }
+body.theme-ramen #btn-cart-toggle:hover { background-color: rgba(255,255,255,0.1); }
+body.theme-ramen #category-title { color: white; }
+body.theme-ramen #category-desc { color: #9ca3af; }
+body.theme-ramen #category-icon-wrapper { background-color: #1f2937; border-color: rgba(255,255,255,0.05); }
+
+/* Ramen Modal overrides */
+body.theme-ramen #modal-content { background-color: #111827; box-shadow: 0 -10px 50px rgba(0,0,0,0.8); }
+body.theme-ramen #modal-content .bg-white { background-color: #111827 !important; }
+body.theme-ramen #modal-title { color: white; }
+body.theme-ramen #modal-desc { color: #d1d5db; }
+body.theme-ramen #modal-tag { background-color: rgba(251, 191, 36, 0.1); color: theme('colors.ramen.DEFAULT'); }
+body.theme-ramen #btn-close-modal { background-color: rgba(0,0,0,0.4); color: white; border: 1px solid rgba(255,255,255,0.1); }
+body.theme-ramen #btn-add-to-cart { background-color: theme('colors.ramen.DEFAULT'); color: black; shadow: 0 10px 20px rgba(251,191,36,0.2) }
+body.theme-ramen #btn-add-to-cart:hover { background-color: #facc15; shadow: 0 15px 30px rgba(251,191,36,0.3) }
+body.theme-ramen .text-pizza { color: theme('colors.ramen.DEFAULT'); }
+body.theme-ramen .bg-pizza { background-color: theme('colors.ramen.DEFAULT'); color: black; }
+body.theme-ramen #cart-badge { background-color: theme('colors.ramen.DEFAULT'); color: black; }
